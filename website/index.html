@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job &amp; Placement Command Center — Avik Ganguly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">AG</div>
+        <div>
+          <h1 class="brand-title">Job &amp; Placement Command Center</h1>
+          <p class="brand-sub">Avik Ganguly · KIIT B.Tech ECS (2023–2027) · CGPA 7.76</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="syncBtn" class="btn btn-secondary" title="Sync live data from Google Sheet">
+          <span class="btn-icon">↻</span>
+          <span>Sync Sheet</span>
+        </button>
+        <button id="notifyBtn" class="btn btn-secondary" title="Send a test push notification via ntfy">
+          <span class="btn-icon">🔔</span>
+          <span>Test Alert</span>
+        </button>
+        <a id="sheetLinkBtn" class="btn btn-primary" href="https://docs.google.com/spreadsheets/d/1klockYUz3i-FNlEX0WYBCOGZarrZTSItbTTN2csoud0/edit" target="_blank" rel="noopener noreferrer">
+          <span>Open Google Sheet</span>
+          <span class="btn-icon">↗</span>
+        </a>
+        <button id="themeToggle" class="btn btn-icon-only" title="Toggle light/dark theme" aria-label="Toggle theme">☀</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Quick Copy Profile Strip -->
+    <section class="profile-strip" aria-label="Quick copy profile details">
+      <span class="strip-label">Quick Copy:</span>
+      <button class="copy-chip" data-copy="2330149@kiit.ac.in">
+        <span class="chip-key">KIIT Email</span>
+        <span class="chip-val">2330149@kiit.ac.in</span>
+      </button>
+      <button class="copy-chip" data-copy="avikgangulyoff@gmail.com">
+        <span class="chip-key">Off-Campus</span>
+        <span class="chip-val">avikgangulyoff@gmail.com</span>
+      </button>
+      <button class="copy-chip" data-copy="+91 8116346934">
+        <span class="chip-key">Phone</span>
+        <span class="chip-val">+91 8116346934</span>
+      </button>
+      <button class="copy-chip" data-copy="KIIT B.Tech ECS (2023-2027) | CGPA: 7.76 | +91 8116346934 | 2330149@kiit.ac.in">
+        <span class="chip-key">Full Bio</span>
+        <span class="chip-val">Copy All Details</span>
+      </button>
+      <a class="copy-chip link-chip" href="https://github.com/Gladius006" target="_blank" rel="noopener noreferrer">
+        <span class="chip-key">GitHub</span>
+        <span class="chip-val">Gladius006 ↗</span>
+      </a>
+      <span class="sync-status" id="syncStatus">Synced: Dec 14, 2026</span>
+    </section>
+
+    <!-- KPI Summary -->
+    <section class="kpi-grid" id="kpiGrid" aria-label="Summary metrics"></section>
+
+    <!-- Urgent Action Radar -->
+    <section class="radar-section" id="radarSection">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <h2>Priority &amp; Urgent Deadlines</h2>
+        </div>
+        <span class="section-hint">Immediate actions &amp; upcoming drives</span>
+      </div>
+      <div class="radar-grid" id="radarGrid"></div>
+    </section>
+
+    <!-- Navigation Tabs & Filters -->
+    <section class="workspace-controls">
+      <nav class="tab-bar" id="tabBar" role="tablist" aria-label="Opportunity categories">
+        <button class="tab-btn active" data-tab="all" role="tab" aria-selected="true">All Opportunities</button>
+        <button class="tab-btn" data-tab="campus" role="tab">Campus Placement</button>
+        <button class="tab-btn" data-tab="offcampus" role="tab">Off-Campus</button>
+        <button class="tab-btn" data-tab="internships" role="tab">Internships</button>
+        <button class="tab-btn" data-tab="permanent" role="tab">Permanent Jobs</button>
+        <button class="tab-btn" data-tab="documents" role="tab">Documents &amp; Portals</button>
+      </nav>
+
+      <div class="filter-bar" id="filterBar">
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="Search company, role, domain, notes, or resume..." autocomplete="off" />
+        </div>
+
+        <select id="statusFilter" aria-label="Filter by status">
+          <option value="all">All Statuses</option>
+          <option value="urgent">Urgent / Action Needed</option>
+          <option value="open">Open</option>
+          <option value="applied">Applied</option>
+          <option value="expired">Expired / Closed</option>
+        </select>
+
+        <select id="accountFilter" aria-label="Filter by email account">
+          <option value="all">All Email Accounts</option>
+          <option value="2330149@kiit.ac.in">2330149@kiit.ac.in</option>
+          <option value="avikgangulyoff@gmail.com">avikgangulyoff@gmail.com</option>
+        </select>
+
+        <label class="toggle-wrap">
+          <input type="checkbox" id="hideExpired" />
+          <span>Hide Expired</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Main Content Area -->
+    <section id="contentArea" class="content-area" aria-live="polite"></section>
+  </main>
+
+  <!-- Detail Slide-over Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop hidden" aria-hidden="true">
+    <aside id="detailDrawer" class="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="drawer-header">
+        <div>
+          <span id="drawerCategory" class="badge"></span>
+          <h3 id="drawerTitle"></h3>
+          <p id="drawerSubtitle" class="drawer-sub"></p>
+        </div>
+        <button id="closeDrawer" class="btn btn-icon-only" aria-label="Close details">✕</button>
+      </div>
+      <div id="drawerBody" class="drawer-body"></div>
+    </aside>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
